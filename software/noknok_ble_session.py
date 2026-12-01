@@ -28,6 +28,9 @@ BRAIN_TO_APP = 2
 # espidf.MemoryError on BLE init). With ~7 hashes per session the brain died after ~128
 # BLE connections (RDM-24 / DEV-274 soak, 24 Nov 2026). The session hashes a few short
 # messages, so the pure-Python cost is small. aesio does not leak (6000 objects tested).
+# Upstream: adafruit/circuitpython#11966, fixed by #11995 (merged 30 Nov 2026, confirmed on an
+# S3 DevKitC 1 Dec 2026), not in 11.0.0-beta.0. Switch back to hashlib once the brain's minimum
+# CircuitPython is the official 11.0.0 and the leak test passes on it (DEV-301).
 _K = (
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
     0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
